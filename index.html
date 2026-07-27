@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Motion Drawing Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Hand controlled canvas">
+        <video id="camera" muted></video>
+        <canvas id="threeCanvas"></canvas>
+        <canvas id="output" width="1280" height="720"></canvas>
+        <canvas id="drawing" width="1280" height="720"></canvas>
+        <div id="fingerCursor" class="finger-cursor"></div>
+        <div class="status-bar">
+          <span id="cameraStatus">Camera idle</span>
+          <span id="gestureStatus">Show your hand to begin</span>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Controls">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <h1>Hand Studio</h1>
+            <p>Precise pinch drawing and 3D block building.</p>
+          </div>
+        </div>
+
+        <button id="startButton" class="primary" type="button">Start camera</button>
+
+        <div class="control-group">
+          <label>Mode</label>
+          <div class="segmented">
+            <button id="drawMode" class="active" type="button">Draw</button>
+            <button id="blockMode" type="button">3D Blocks</button>
+          </div>
+        </div>
+
+        <div class="metrics" aria-label="Tracking readout">
+          <div>
+            <span>Pinch</span>
+            <strong id="pinchValue">0%</strong>
+          </div>
+          <div>
+            <span>Depth</span>
+            <strong id="depthValue">0.00</strong>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="colorPicker">Color</label>
+          <input id="colorPicker" type="color" value="#15b8a6" />
+        </div>
+
+        <div class="control-group">
+          <label for="brushSize">Brush size <span id="brushValue">12</span></label>
+          <input id="brushSize" type="range" min="3" max="40" value="12" />
+        </div>
+
+        <div class="control-group">
+          <label for="blockSize">Cube size <span id="blockValue">1.0</span></label>
+          <input id="blockSize" type="range" min="6" max="18" value="10" />
+        </div>
+
+        <div class="control-group">
+          <label for="smoothing">Tracking smoothness <span id="smoothValue">68</span></label>
+          <input id="smoothing" type="range" min="20" max="88" value="68" />
+        </div>
+
+        <div class="control-group">
+          <label for="depthRange">3D depth range <span id="depthRangeValue">7</span></label>
+          <input id="depthRange" type="range" min="3" max="12" value="7" />
+        </div>
+
+        <div class="grid-actions">
+          <button id="undoButton" type="button">Undo</button>
+          <button id="clearButton" type="button">Clear</button>
+          <button id="saveImageButton" type="button">Save image</button>
+          <button id="saveBlocksButton" type="button">Save blocks</button>
+        </div>
+
+        <div class="hint">
+          <strong>Gestures</strong>
+          <p>Pinch thumb and index finger to draw or place cubes. Move your hand closer or farther from the camera to control depth.</p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
